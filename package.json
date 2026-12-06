@@ -1,0 +1,10 @@
+{
+  "name": "smilecraft-dental-clinic",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SmileCraft Dental Clinic — Scroll-driven architectural hero & modern dental practice website",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs"
+  }
+}

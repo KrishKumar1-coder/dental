@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmileCraft Dental — Modern International Dental Clinic</title>
+  <meta name="description" content="SmileCraft Dental offers thoughtful, modern dental care in a comfortable environment—from general and cosmetic dentistry to implants, orthodontics, and preventive care." />
+  <meta property="og:title" content="SmileCraft Dental — Your Smile Deserves Exceptional Care" />
+  <meta property="og:description" content="Modern dental techniques, personalized attention, and a comfortable clinic experience." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+</head>
+<body>
+  <!-- Cinematic Intro Screen (background first -> logo swipes from left -> screen swipes left) -->
+  <div id="intro-screen" class="intro-screen" aria-hidden="true">
+    <img src="assets/images/logo-cutout.png" alt="SmileCraft Dental" class="intro-logo" />
+  </div>
+  <!-- SVG Sharpen Filter for static clinic imagery -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+    <defs>
+      <filter id="cinema-sharpen">
+        <feConvolveMatrix order="3" kernelMatrix="0 -0.45 0 -0.45 2.8 -0.45 0 -0.45 0" preserveAlpha="true"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Top Preload Progress Bar -->
+  <div id="preload-bar" class="preload-bar" aria-hidden="true">
+    <div id="preload-fill" class="preload-fill"></div>
+  </div>
+
+  <!-- Fixed Navigation -->
+  <header id="site-header" class="site-header">
+    <div class="header-inner">
+      <a href="#hero-scroll" class="brand" aria-label="SmileCraft Dental Clinic Home">
+        <svg class="brand-mark" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12.5 8.5C8.5 8.5 6 11.8 6 16.2C6 21.8 9.2 26.2 11.4 33.4C12.2 36 14.3 37.2 16 35.6C17.8 33.9 19.3 29.5 22 29.5C24.7 29.5 26.2 33.9 28 35.6C29.7 37.2 31.8 36 32.6 33.4C34.8 26.2 38 21.8 38 16.2C38 11.8 35.5 8.5 31.5 8.5C28.2 8.5 25.4 10.6 22 10.6C18.6 10.6 15.8 8.5 12.5 8.5Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M11 19.5C16.5 22 26 21.5 34.5 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M34.5 5.5L35.4 8.1L38 9L35.4 9.9L34.5 12.5L33.6 9.9L31 9L33.6 8.1L34.5 5.5Z" fill="currentColor"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">SmileCraft</span>
+          <span class="brand-sub">DENTAL CLINIC</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#team">Our Team</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary btn-sm open-booking">Book Appointment</button>
+        <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+      <a href="#hero-scroll">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#team">Our Team</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+      <button type="button" class="btn btn-primary open-booking">Book an Appointment</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Scroll anchor: ensures page always starts at exact top on load -->
+    <div id="page-top" style="position:absolute;top:0;left:0;height:0;width:0" aria-hidden="true"></div>
+    <!-- =====================================================
+         CINEMATIC AUTOPLAY HERO (VIDEO1.MP4 — HOLDS ON FINAL FRAME)
+    ====================================================== -->
+    <section id="hero-scroll" class="hero-scroll" aria-label="Virtual clinic walkthrough">
+      <div class="hero-sticky">
+        <video id="hero-video" class="hero-canvas" src="video1.mp4" muted playsinline autoplay preload="auto"></video>
+        <div class="hero-vignette" aria-hidden="true"></div>
+
+        <!-- Desktop-Only Alternating Left/Right Scroll Beats -->
+        <div class="hero-beat" data-beat="0">
+          <div class="hero-beat-card">
+            <span class="eyebrow">01 / RECEPTION</span>
+            <h2 class="hero-title">Concierge <em>Welcome.</em></h2>
+            <p class="hero-desc">
+              Unhurried, paperless check-in with warm hospitality and zero crowded waiting rooms.
+            </p>
+          </div>
+        </div>
+
+        <div class="hero-beat hero-beat--right" data-beat="1">
+          <div class="hero-beat-card">
+            <span class="eyebrow">02 / ARCHITECTURAL SUITES</span>
+            <h2 class="hero-title">Private <em>Sanctuary.</em></h2>
+            <p class="hero-desc">
+              Sound-insulated glass corridors leading to calm, HEPA-filtered private treatment rooms.
+            </p>
+          </div>
+        </div>
+
+        <div class="hero-beat hero-beat--right" data-beat="2">
+          <div class="hero-beat-card">
+            <span class="eyebrow">03 / DIAGNOSTIC SUITE</span>
+            <h2 class="hero-title">Chairside <em>3D Precision.</em></h2>
+            <p class="hero-desc">
+              Low-dose panoramic X-ray and optical scanning for clear, predictable treatment planning.
+            </p>
+          </div>
+        </div>
+
+        <!-- Minimal wordless scroll-wheel cue & whitish cloudy slogan footer (Desktop) -->
+        <div id="scroll-cue" class="scroll-cue" aria-hidden="true">
+          <span class="scroll-cue-mouse"><span class="scroll-cue-wheel"></span></span>
+        </div>
+
+        <!-- Mobile-Only 2x2 Outlined Specifications Strip inside Hero -->
+        <div class="mobile-hero-specs" aria-label="Clinic specifications">
+          <div class="m-spec-card">
+            <span class="m-spec-val">Patient-First</span>
+            <span class="m-spec-lbl">Unhurried Appointments</span>
+          </div>
+          <div class="m-spec-card">
+            <span class="m-spec-val">Digital 3D</span>
+            <span class="m-spec-lbl">Modern Imaging &amp; Scans</span>
+          </div>
+          <div class="m-spec-card">
+            <span class="m-spec-val">ISO-Grade</span>
+            <span class="m-spec-lbl">B-Class Sterilization</span>
+          </div>
+          <div class="m-spec-card">
+            <span class="m-spec-val">Same-Day</span>
+            <span class="m-spec-lbl">Urgent Care Support</span>
+          </div>
+        </div>
+
+        <div class="hero-cloud-footer">
+          <p class="hero-slogan">We Design Smiles <span>—</span> <em>SmileCraft Dental</em></p>
+        </div>
+
+        <div class="hero-bottom-progress" aria-hidden="true">
+          <div id="hero-bottom-fill" class="hero-bottom-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         TRUST & CLINICAL SPECIFICATIONS STRIP (PRESERVED)
+    ====================================================== -->
+    <section class="metrics-strip" aria-label="Clinic specifications">
+      <div class="container metrics-grid">
+        <div class="metric-item reveal">
+          <span class="metric-value">Patient-First</span>
+          <span class="metric-label">Unhurried Private Appointments</span>
+        </div>
+        <div class="metric-item reveal">
+          <span class="metric-value">Digital 3D</span>
+          <span class="metric-label">Modern Imaging &amp; Diagnostics</span>
+        </div>
+        <div class="metric-item reveal">
+          <span class="metric-value">ISO-Grade</span>
+          <span class="metric-label">B-Class Autoclave Sterilization</span>
+        </div>
+        <div class="metric-item reveal">
+          <span class="metric-value">Same-Day</span>
+          <span class="metric-label">Urgent &amp; Walk-In Support</span>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         D1 — COMPREHENSIVE DENTAL SERVICES
+    ====================================================== -->
+    <section id="services" class="section d-services-section">
+      <div class="container">
+        <div class="d-section-head">
+          <span class="d-pill">OUR SPECIALTIES</span>
+          <h2 class="d-title">Comprehensive Dental Services</h2>
+          <p class="d-subtitle">State-of-the-art dental care tailored for your comfort, confidence, and lifelong radiant health.</p>
+        </div>
+
+        <div class="d-services-grid">
+          <article class="d-service-card">
+            <div class="d-icon-box d-icon-amber" aria-hidden="true">✨</div>
+            <h3>Cosmetic Dentistry &amp; Veneers</h3>
+            <p>Transform your smile with porcelain veneers, smile design, and aesthetic bonding customized to your natural features.</p>
+            <ul class="d-bullets">
+              <li>Custom Porcelain Veneers</li>
+              <li>Digital Smile Design</li>
+              <li>Composite Bonding</li>
+            </ul>
+            <button type="button" class="d-card-link open-booking" data-treatment="Cosmetic Dentistry & Veneers">Book Treatment →</button>
+          </article>
+
+          <article class="d-service-card is-featured">
+            <div class="d-icon-box d-icon-blue" aria-hidden="true">🦷</div>
+            <h3>Dental Implants &amp; Restorations</h3>
+            <p>Permanent, natural-looking replacement for missing teeth using medical-grade titanium and custom ceramic crowns.</p>
+            <ul class="d-bullets">
+              <li>Single &amp; All-on-4 Implants</li>
+              <li>Guided Implant Surgery</li>
+              <li>Bone Grafting</li>
+            </ul>
+            <button type="button" class="d-card-link open-booking" data-treatment="Dental Implants & Restorations">Book Treatment →</button>
+          </article>
+
+          <article class="d-service-card">
+            <div class="d-icon-box d-icon-cyan" aria-hidden="true">💎</div>
+            <h3>Invisalign &amp; Clear Aligners</h3>
+            <p>Straighten your teeth discreetly without traditional metal braces using 3D custom-fitted clear aligners.</p>
+            <ul class="d-bullets">
+              <li>Custom 3D Treatment Plan</li>
+              <li>Virtually Invisible</li>
+              <li>Faster Results</li>
+            </ul>
+            <button type="button" class="d-card-link open-booking" data-treatment="Invisalign & Clear Aligners">Book Treatment →</button>
+          </article>
+
+          <article class="d-service-card">
+            <div class="d-icon-box d-icon-gold" aria-hidden="true">⚡</div>
+            <h3>Laser Teeth Whitening</h3>
+            <p>Professional in-clinic whitening designed to brighten your smile safely and effectively.</p>
+            <ul class="d-bullets">
+              <li>Single-Visit Protocol</li>
+              <li>Low-Sensitivity Care</li>
+              <li>Natural-Looking Brightness</li>
+            </ul>
+            <button type="button" class="d-card-link open-booking" data-treatment="Laser Teeth Whitening">Book Treatment →</button>
+          </article>
+
+          <article class="d-service-card">
+            <div class="d-icon-box d-icon-slate" aria-hidden="true">🛡️</div>
+            <h3>Preventive Care &amp; Cleaning</h3>
+            <p>Comprehensive oral exams, ultrasonic scaling, digital X-rays, and preventive check-ups for lasting oral health.</p>
+            <ul class="d-bullets">
+              <li>Ultrasonic Scaling</li>
+              <li>Digital X-Ray Imaging</li>
+              <li>Routine Gum Check-Ups</li>
+            </ul>
+            <button type="button" class="d-card-link open-booking" data-treatment="Preventive Care & Cleaning">Book Treatment →</button>
+          </article>
+
+          <article class="d-service-card">
+            <div class="d-icon-box d-icon-warm" aria-hidden="true">👑</div>
+            <h3>Root Canal &amp; Ceramic Crowns</h3>
+            <p>Gentle endodontic care and custom ceramic crowns focused on preserving natural teeth comfortably.</p>
+            <ul class="d-bullets">
+              <li>Comfort-Focused Endodontics</li>
+              <li>Zirconia &amp; Ceramic Crowns</li>
+              <li>Restorative Protection</li>
+            </ul>
+            <button type="button" class="d-card-link open-booking" data-treatment="Root Canal & Ceramic Crowns">Book Treatment →</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         BEFORE & AFTER SMILE TRANSFORMATIONS (VIDEO2.MP4)
+    ====================================================== -->
+    <section id="transformations" class="section d-transform-section" aria-label="Before and after smile transformations">
+      <div class="d-transform-frame">
+        <div class="d-transform-video-wrap">
+          <video id="transform-video" class="d-transform-video scroll-play-video" src="video2.mp4" muted playsinline preload="none"></video>
+        </div>
+        <div class="d-transform-mist" aria-hidden="true"></div>
+        <div class="d-transform-caption">
+          <h2>See Our Smile Transformations — Before &amp; After Results</h2>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         D2 — ABOUT SMILECRAFT (WHERE DENTISTRY MEETS ARTISTRY & COMFORT)
+    ====================================================== -->
+    <section id="about" class="section d-about-section">
+      <div class="container d-about-layout">
+        <div class="d-about-left">
+          <span class="d-pill">ABOUT SMILECRAFT DENTAL</span>
+          <h2 class="d-about-title">
+            Where Dentistry Meets<br />
+            <span>Artistry &amp; Comfort</span>
+          </h2>
+          <p class="d-about-p">
+            Founded with a passion for excellence, SmileCraft Dental combines state-of-the-art dental technology with gentle, personalized care. From our soothing reception to our ergonomic treatment chairs, every detail is engineered to alleviate dental anxiety.
+          </p>
+          <p class="d-about-p">
+            We believe a healthy smile starts with clear communication and sound foundations. Our team collaborates across preventive, restorative, and aesthetic care to help support your long-term oral health.
+          </p>
+          <div class="d-about-stats">
+            <div>
+              <strong>Gentle</strong>
+              <span>Comfort-First Care</span>
+            </div>
+            <div>
+              <strong>Modern</strong>
+              <span>Digital Diagnostics</span>
+            </div>
+            <div>
+              <strong>Tailored</strong>
+              <span>Treatment Plans</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-about-right">
+          <div class="about-canvas-wrap">
+            <img src="assets/images/service-rootcanal.jpg" width="800" height="500" alt="Modern SmileCraft Dental treatment suite" loading="lazy" />
+          </div>
+          <div class="d-mission-card">
+            <span class="d-mission-tag">OUR MISSION</span>
+            <p>“To deliver life-changing smiles in a serene, luxurious environment designed entirely for your comfort.”</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         CLINIC DESIGN SHOWCASE (VIDEO3.MP4 — ABOVE SPECIALISTS)
+    ====================================================== -->
+    <section id="clinic-design" class="section d-transform-section d-clinic-design-section" aria-label="Clinic interior design walkthrough">
+      <div class="d-transform-frame">
+        <div class="d-transform-video-wrap">
+          <video id="clinic-video" class="d-transform-video scroll-play-video" src="video3.mp4" muted playsinline preload="none"></video>
+        </div>
+        <div class="d-transform-mist" aria-hidden="true"></div>
+        <div class="d-transform-caption">
+          <h2>Professional Clinic Design — Built for Your Comfort</h2>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         D3 — MEET OUR SPECIALIST DOCTORS
+    ====================================================== -->
+    <section id="team" class="section d-doctors-section">
+      <div class="container">
+        <div class="d-section-head">
+          <h2 class="d-title">Meet Our Specialist Doctors</h2>
+          <p class="d-subtitle">Renowned dental professionals committed to precision, innovation, and gentle care.</p>
+        </div>
+
+        <div class="d-doctors-grid">
+          <article class="d-doctor-card">
+            <div class="d-avatar-wrap">
+              <img src="assets/images/doctor-elena.jpg" width="160" height="160" alt="Dr. Emily Ross, DDS — Demo Profile" loading="lazy" />
+            </div>
+            <h3>Dr. Emily Ross</h3>
+            <span class="d-doc-role">Cosmetic &amp; General Dentist</span>
+            <span class="d-doc-cred">Demo Profile • Replace Before Launch</span>
+            <p>Focused on personalized smile design, restorative aesthetics, and gentle preventive care.</p>
+          </article>
+
+          <article class="d-doctor-card">
+            <div class="d-avatar-wrap">
+              <img src="assets/images/doctor-marcus.jpg" width="160" height="160" alt="Dr. Marcus Vance, DMD — Demo Profile" loading="lazy" />
+            </div>
+            <h3>Dr. Marcus Vance</h3>
+            <span class="d-doc-role">Implant &amp; Restorative Dentist</span>
+            <span class="d-doc-cred">Demo Profile • Replace Before Launch</span>
+            <p>Dedicated to guided implant restorations and comfortable, modern restorative procedures.</p>
+          </article>
+
+          <article class="d-doctor-card">
+            <div class="d-avatar-wrap">
+              <img src="assets/images/doctor-priya.jpg" width="160" height="160" alt="Dr. Sarah Lin, DDS — Demo Profile" loading="lazy" />
+            </div>
+            <h3>Dr. Sarah Lin</h3>
+            <span class="d-doc-role">Orthodontics &amp; Aligners</span>
+            <span class="d-doc-cred">Demo Profile • Replace Before Launch</span>
+            <p>Committed to clear aligner planning and balanced, natural smile alignment for teens and adults.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         D5 — LOCATION & DIRECTIONS
+    ====================================================== -->
+    <section id="location" class="section d-location-section">
+      <div class="container">
+        <div class="d-section-head">
+          <span class="d-pill">VISIT OUR CLINIC</span>
+          <h2 class="d-title">Location &amp; Directions</h2>
+          <p class="d-subtitle">Conveniently located in the Medical District with reserved patient parking and wheelchair accessibility.</p>
+        </div>
+
+        <div class="d-location-grid">
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=40.7230,-74.0000" target="_blank" rel="noopener noreferrer" class="d-map-card" aria-label="Open SmileCraft Dental Clinic in Google Maps">
+            <iframe
+              title="SmileCraft Dental Clinic Location Map"
+              src="https://maps.google.com/maps?q=40.7230,-74.0000&amp;z=15&amp;output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+            <span class="d-map-badge">Open in Google Maps ↗</span>
+          </a>
+
+          <div class="d-info-card">
+            <h3>Clinic Info</h3>
+
+            <div class="d-info-block">
+              <span class="d-info-tag">ADDRESS (DEMO PLACEHOLDER)</span>
+              <p><strong>SmileCraft Dental Clinic</strong><br />123 Clinic Street, Suite 200<br />Medical District (Editable Address)</p>
+            </div>
+
+            <div class="d-info-block">
+              <span class="d-info-tag">OPERATING HOURS (DEMO PLACEHOLDER)</span>
+              <div class="d-hours-row"><span>Mon - Fri:</span><strong>9:00 AM - 6:00 PM</strong></div>
+              <div class="d-hours-row"><span>Saturday:</span><strong>9:00 AM - 3:00 PM</strong></div>
+              <div class="d-hours-row is-muted"><span>Sunday:</span><span>Closed / Urgent On-Call</span></div>
+            </div>
+
+            <div class="d-info-block">
+              <span class="d-info-tag">CONTACT (DEMO PLACEHOLDER)</span>
+              <p>Phone: +00 (000) 000-0000<br />Email: care@smilecraft-demo.example</p>
+            </div>
+
+            <a href="https://www.google.com/maps/dir/?api=1&amp;destination=40.7230,-74.0000" target="_blank" rel="noopener noreferrer" class="d-directions-btn">
+              Get Driving Directions →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         D4 — ONLINE APPOINTMENT (BOOK YOUR VISIT)
+    ====================================================== -->
+    <section id="contact" class="section d-book-section">
+      <div class="container">
+        <div class="d-book-card">
+          <div class="d-section-head d-book-head">
+            <span class="d-pill">ONLINE APPOINTMENT</span>
+            <h2 class="d-title">Book Your Visit</h2>
+            <p class="d-subtitle">Select your preferred service, date, and time. We'll confirm your session promptly.</p>
+          </div>
+
+          <form id="contact-form" class="d-book-form" novalidate>
+            <div class="hp-field" aria-hidden="true">
+              <label>Leave empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+            </div>
+
+            <div class="d-field">
+              <label for="c-name">FULL NAME <span class="req">*</span></label>
+              <input type="text" id="c-name" name="name" placeholder="e.g. Jane Doe" required />
+              <span class="field-error" id="err-c-name" role="alert"></span>
+            </div>
+
+            <div class="d-form-row">
+              <div class="d-field">
+                <label for="c-email">EMAIL ADDRESS <span class="req">*</span></label>
+                <input type="email" id="c-email" name="email" placeholder="e.g. jane@example.com" required />
+                <span class="field-error" id="err-c-email" role="alert"></span>
+              </div>
+              <div class="d-field">
+                <label for="c-phone">PHONE NUMBER <span class="req">*</span></label>
+                <input type="tel" id="c-phone" name="phone" placeholder="e.g. 9876543210" required />
+                <span class="field-error" id="err-c-phone" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="d-form-row">
+              <div class="d-field">
+                <label for="c-service">PREFERRED SERVICE <span class="req">*</span></label>
+                <select id="c-service" name="service">
+                  <option value="Consultation">Consultation</option>
+                  <option value="Cosmetic Dentistry & Veneers">Cosmetic Dentistry &amp; Veneers</option>
+                  <option value="Dental Implants & Restorations">Dental Implants &amp; Restorations</option>
+                  <option value="Invisalign & Clear Aligners">Invisalign &amp; Clear Aligners</option>
+                  <option value="Laser Teeth Whitening">Laser Teeth Whitening</option>
+                  <option value="Preventive Care & Cleaning">Preventive Care &amp; Cleaning</option>
+                  <option value="Root Canal & Ceramic Crowns">Root Canal &amp; Ceramic Crowns</option>
+                </select>
+              </div>
+              <div class="d-field">
+                <label for="c-date">PREFERRED DATE <span class="req">*</span></label>
+                <input type="date" id="c-date" name="date" required />
+                <span class="field-error" id="err-c-date" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="d-field">
+              <label for="c-time">PREFERRED TIME (9:00 AM - 6:00 PM) <span class="req">*</span></label>
+              <input type="time" id="c-time" name="time" value="10:00" min="09:00" max="18:00" required />
+            </div>
+
+            <div class="d-field">
+              <div class="d-label-row">
+                <label for="c-msg">MESSAGE <span class="opt">(optional)</span></label>
+                <span class="char-count" id="char-count">0/300</span>
+              </div>
+              <textarea id="c-msg" name="message" rows="3" maxlength="300" placeholder="Tell us about your dental goals or specific requests..."></textarea>
+            </div>
+
+            <div id="contact-form-error" class="form-banner-error" role="alert" hidden>
+              Please fill in all required fields with valid information.
+            </div>
+
+            <button type="submit" id="contact-submit-btn" class="d-submit-btn">
+              <span class="btn-label">Book Appointment Now</span>
+              <span class="btn-spinner" aria-hidden="true" hidden></span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================
+       D6 — DARK NAVY FOOTER
+  ====================================================== -->
+  <footer class="d-footer">
+    <div class="container">
+      <div class="d-footer-grid">
+        <div class="d-footer-brand">
+          <a href="#hero-scroll" class="d-footer-logo" aria-label="SmileCraft Dental Home">
+            <svg class="brand-mark" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M12.5 8.5C8.5 8.5 6 11.8 6 16.2C6 21.8 9.2 26.2 11.4 33.4C12.2 36 14.3 37.2 16 35.6C17.8 33.9 19.3 29.5 22 29.5C24.7 29.5 26.2 33.9 28 35.6C29.7 37.2 31.8 36 32.6 33.4C34.8 26.2 38 21.8 38 16.2C38 11.8 35.5 8.5 31.5 8.5C28.2 8.5 25.4 10.6 22 10.6C18.6 10.6 15.8 8.5 12.5 8.5Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M11 19.5C16.5 22 26 21.5 34.5 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <div>
+              <span class="d-footer-eyebrow">SMILECRAFT</span>
+              <span class="d-footer-name">DENTAL</span>
+            </div>
+          </a>
+          <p>Premier dental clinic &amp; smile aesthetic design center dedicated to life-changing patient care.</p>
+        </div>
+
+        <div class="d-footer-col">
+          <h4>QUICK LINKS</h4>
+          <ul>
+            <li><a href="#hero-scroll">Home Walkthrough</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#team">Our Doctors</a></li>
+            <li><a href="#contact">Book Visit</a></li>
+          </ul>
+        </div>
+
+        <div class="d-footer-col">
+          <h4>TREATMENTS</h4>
+          <ul>
+            <li><a href="#services">Porcelain Veneers</a></li>
+            <li><a href="#services">Dental Implants</a></li>
+            <li><a href="#services">Invisalign Aligners</a></li>
+            <li><a href="#services">Laser Whitening</a></li>
+            <li><a href="#services">Root Canal Therapy</a></li>
+          </ul>
+        </div>
+
+        <div class="d-footer-col">
+          <h4>CONTACT INFO (DEMO)</h4>
+          <ul class="d-footer-contact">
+            <li>123 Clinic Street, Suite 200</li>
+            <li>Medical District (Placeholder)</li>
+            <li>Phone: +00 (000) 000-0000</li>
+            <li>Email: care@smilecraft-demo.example</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="d-footer-bottom">
+        <span>© 2026 SmileCraft Dental Clinic. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Booking Modal -->
+  <div id="booking-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <button type="button" id="close-modal" class="modal-close" aria-label="Close booking dialog">✕</button>
+      <div id="modal-form-view">
+        <span class="d-pill">ONLINE APPOINTMENT</span>
+        <h3 id="modal-title">Book Your Visit</h3>
+        <form id="modal-booking-form" class="d-book-form" novalidate>
+          <div class="hp-field" aria-hidden="true">
+            <label>Leave empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+          </div>
+          <div class="d-field">
+            <label for="m-name">FULL NAME <span class="req">*</span></label>
+            <input type="text" id="m-name" name="name" placeholder="e.g. Jane Doe" required />
+            <span class="field-error" id="err-m-name" role="alert"></span>
+          </div>
+          <div class="d-form-row">
+            <div class="d-field">
+              <label for="m-email">EMAIL ADDRESS <span class="req">*</span></label>
+              <input type="email" id="m-email" name="email" placeholder="e.g. jane@example.com" required />
+              <span class="field-error" id="err-m-email" role="alert"></span>
+            </div>
+            <div class="d-field">
+              <label for="modal-treatment">PREFERRED SERVICE <span class="req">*</span></label>
+              <select name="treatment" id="modal-treatment">
+                <option value="Consultation">Consultation</option>
+                <option value="Cosmetic Dentistry & Veneers">Cosmetic Dentistry &amp; Veneers</option>
+                <option value="Dental Implants & Restorations">Dental Implants &amp; Restorations</option>
+                <option value="Invisalign & Clear Aligners">Invisalign &amp; Clear Aligners</option>
+                <option value="Laser Teeth Whitening">Laser Teeth Whitening</option>
+                <option value="Preventive Care & Cleaning">Preventive Care &amp; Cleaning</option>
+                <option value="Root Canal & Ceramic Crowns">Root Canal &amp; Ceramic Crowns</option>
+              </select>
+            </div>
+          </div>
+          <div class="d-field">
+            <label for="modal-date">PREFERRED DATE <span class="req">*</span></label>
+            <input type="date" name="date" id="modal-date" required />
+            <span class="field-error" id="err-m-date" role="alert"></span>
+          </div>
+          <button type="submit" id="modal-submit-btn" class="d-submit-btn">
+            <span class="btn-label">Book Appointment Now</span>
+            <span class="btn-spinner" aria-hidden="true" hidden></span>
+          </button>
+        </form>
+      </div>
+
+      <div id="modal-success-view" class="modal-success" hidden>
+        <div class="success-icon">✓</div>
+        <h3>Request Received</h3>
+        <p id="success-summary"></p>
+        <span class="mono-pill" id="booking-ref">REF: SC-8492</span>
+        <button type="button" id="done-modal" class="btn btn-primary">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp Quick-Chat Button -->
+  <a
+    href="https://wa.me/18005557645?text=Hi%20SmileCraft%20Dental%2C%20I%20would%20like%20to%20book%20an%20appointment."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="whatsapp-float"
+    aria-label="Chat with SmileCraft Dental on WhatsApp"
+  >
+    <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+      <path d="M16 3C8.82 3 3 8.82 3 16c0 2.3.6 4.55 1.74 6.53L3 29l6.65-1.72A12.94 12.94 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.6c-2.02 0-4-.54-5.73-1.56l-.41-.24-3.95 1.02 1.05-3.85-.27-.4A10.56 10.56 0 0 1 5.4 16c0-5.84 4.76-10.6 10.6-10.6S26.6 10.16 26.6 16 21.84 26.6 16 26.6zm5.82-7.95c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.55.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.35-.26-.62-.52-.54-.71-.55h-.61c-.21 0-.55.08-.84.4-.29.32-1.1 1.08-1.1 2.63s1.13 3.05 1.29 3.26c.16.21 2.22 3.39 5.38 4.75.75.32 1.34.52 1.8.66.75.24 1.44.21 1.98.13.6-.09 1.88-.77 2.15-1.51.26-.74.26-1.38.18-1.51-.08-.13-.29-.21-.61-.37z"/>
+    </svg>
+  </a>
+
+  <script src="app.js"></script>
+</body>
+</html>
