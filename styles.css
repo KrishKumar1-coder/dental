@@ -897,6 +897,7 @@ h4,
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.65rem;
+  touch-action: pan-y;
 }
 
 .d-service-card {
@@ -908,6 +909,8 @@ h4,
   flex-direction: column;
   gap: 0.85rem;
   box-shadow: 0 4px 20px -8px rgba(15, 23, 42, 0.06);
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
   transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), border-color 0.28s var(--ease);
 }
 
@@ -1236,6 +1239,7 @@ h4,
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 2rem;
+  touch-action: pan-y;
 }
 
 .d-doctor-card {
@@ -1245,6 +1249,8 @@ h4,
   padding: 2.25rem 1.75rem;
   text-align: center;
   box-shadow: 0 8px 28px -12px rgba(15, 23, 42, 0.08);
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
   transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease);
 }
 

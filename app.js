@@ -181,6 +181,7 @@
      4. GSAP + SCROLLTRIGGER ANIMATIONS (D1-D6)
      ======================================================================== */
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isInstagramIAB = /Instagram|FBAN|FBAV/i.test(navigator.userAgent);
 
   function initScrollAnimations() {
     if (prefersReduced) {
@@ -198,13 +199,16 @@
 
       const isMobile = window.innerWidth <= 768;
       allCards.forEach((card, idx) => {
-        const dist = isMobile ? 28 : 72;
+        const dist = isInstagramIAB ? 20 : (isMobile ? 28 : 72);
         const fromX = idx % 2 === 0 ? -dist : dist;
+        gsap.killTweensOf(card);
+        gsap.set(card, { force3D: true });
         gsap.from(card, {
           x: fromX,
           opacity: 0,
-          duration: isMobile ? 0.55 : 0.68,
+          duration: isInstagramIAB ? 0.35 : (isMobile ? 0.55 : 0.68),
           ease: 'power3.out',
+          force3D: true,
           clearProps: 'transform,opacity',
           scrollTrigger: { trigger: card, start: 'top 88%', once: true },
         });
